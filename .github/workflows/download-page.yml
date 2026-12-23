@@ -1,0 +1,47 @@
+name: Publish the v0.26 download page
+on: workflow_dispatch
+permissions: {}
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the public release and prepare the download
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir site
+          cp index.html site/
+          cd site
+          curl --fail --silent --show-error --proto '=https' --location --retry 3 --max-time 240 'https://github.com/mine179/wanxiangzhi/releases/download/v0.26/Wanxiangzhi-Demo-v0.26.zip' -o '万象志-试玩包-v0.26.zip'
+          echo '85e3697111b4f6d2e3ab62fcb1b0a0947908f785f1722add3480b8205dfd958c  万象志-试玩包-v0.26.zip' | sha256sum --check
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile('万象志-试玩包-v0.26.zip') as archive:
+              Path("chart.png").write_bytes(archive.read("万象志-试玩包-v0.26-音乐版/游戏资源/美术/旅程/星海航图.png"))
+          PY
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: site
+          retention-days: 1
+
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
