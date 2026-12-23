@@ -1,12 +1,12 @@
 # 万象志
 
-**[下载《万象志》试玩版 v0.26（ZIP，234 MB）](https://github.com/mine179/wanxiangzhi/releases/latest)**　·　[最新发行页](https://github.com/mine179/wanxiangzhi/releases/latest)
+**[下载《万象志》试玩版 v0.26（ZIP，234 MB）](https://github.com/mine179/wanxiangzhi/releases/download/v0.26/Wanxiangzhi-Demo-v0.26.zip)**　·　[最新发行页](https://github.com/mine179/wanxiangzhi/releases/latest)
 
 从 8 位旅人中选一位出发，在 5 章旅途中收集卡牌、搭配遗物，挑战双人终战。试玩版有 278 张可用牌，也可以在「房间试演」里直接挑战 12 组双人组合。
 
 ## 怎么玩
 
-1. 下载 **万象志-试玩包-v0.26.zip**。如果从发行页下载，请在附件（Assets）里选这个文件，跳过 GitHub 自动生成的 `Source code`。
+1. 下载 **万象志-试玩包-v0.26.zip**。如果从发行页下载，请在附件（Assets）里选这个文件，跳过 GitHub 自动生成的 `Source code`。GitHub 下载的文件名为 `Wanxiangzhi-Demo-v0.26.zip`。
 2. 把整个 ZIP 解压到固定文件夹，保留 `开始游戏.html` 旁边的 `游戏资源` 文件夹。
 3. 双击 **开始游戏.html**，用电脑上的 Edge 或 Chrome 打开。无需安装，可以离线游玩。
 
